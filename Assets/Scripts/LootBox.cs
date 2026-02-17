@@ -79,8 +79,8 @@ public class LootBox : MonoBehaviour
 
         if (!stopping) return;
 
-        float currentY = itemsRect.anchoredPosition.y;
-        bool withinStopRange = currentY > stopPosition && currentY < startStopPosition;
+        var currentY = itemsRect.anchoredPosition.y;
+        var withinStopRange = currentY > stopPosition && currentY < startStopPosition;
 
         if (withinStopRange)
         {

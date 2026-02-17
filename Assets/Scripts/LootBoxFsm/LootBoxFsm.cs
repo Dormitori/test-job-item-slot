@@ -3,23 +3,26 @@ using AxGrid.Base;
 using AxGrid.FSM;
 using UnityEngine;
 
-public class LootBoxFsm : MonoBehaviourExtBind
+namespace LootBoxFsm
 {
-    [SerializeField] private LootBox lootBox;
+    public class LootBoxFsm : MonoBehaviourExtBind
+    {
+        [SerializeField] private LootBox lootBox;
     
-    [OnStart]
-    private void StartThis()
-    {
-        Settings.Fsm = new FSM();
-        Settings.Fsm.Add(new InitialLootBoxState());
-        Settings.Fsm.Add(new RollingLootBoxState(lootBox));
-        Settings.Fsm.Add(new ReadyToStopLootBoxState(lootBox));
-        Settings.Fsm.Start("Initial");
-    }
+        [OnStart]
+        private void StartThis()
+        {
+            Settings.Fsm = new FSM();
+            Settings.Fsm.Add(new InitialLootBoxState());
+            Settings.Fsm.Add(new RollingLootBoxState(lootBox));
+            Settings.Fsm.Add(new ReadyToStopLootBoxState(lootBox));
+            Settings.Fsm.Start("Initial");
+        }
 
-    [OnUpdate]
-    private void UpdateThis()
-    {
-        Settings.Fsm.Update(Time.deltaTime);
+        [OnUpdate]
+        private void UpdateThis()
+        {
+            Settings.Fsm.Update(Time.deltaTime);
+        }
     }
 }

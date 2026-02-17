@@ -1,29 +1,32 @@
 using AxGrid.FSM;
 using AxGrid.Model;
 
-[State("ReadyToStop")]
-public class ReadyToStopLootBoxState : FSMState
+namespace LootBoxFsm
 {
-    private readonly LootBox lootBox;
-
-    public ReadyToStopLootBoxState(LootBox lootBox)
+    [State("ReadyToStop")]
+    public class ReadyToStopLootBoxState : FSMState
     {
-        this.lootBox = lootBox;
-    }
+        private readonly LootBox lootBox;
 
-    [Enter]
-    private void EnterThis()
-    {
-        Model.Set("BtnStopButtonEnable", true);
-    }
-
-    [Bind("OnBtn")]
-    public void OnBtn(string name)
-    {
-        if (name == "StopButton")
+        public ReadyToStopLootBoxState(LootBox lootBox)
         {
-            lootBox.StopRolling();
+            this.lootBox = lootBox;
         }
-        Parent.Change("Initial");
+
+        [Enter]
+        private void EnterThis()
+        {
+            Model.Set("BtnStopButtonEnable", true);
+        }
+
+        [Bind("OnBtn")]
+        public void OnBtn(string name)
+        {
+            if (name == "StopButton")
+            {
+                lootBox.StopRolling();
+            }
+            Parent.Change("Initial");
+        }
     }
 }
