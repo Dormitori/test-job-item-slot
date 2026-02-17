@@ -1,12 +1,11 @@
-﻿using AxGrid;
+using AxGrid;
 using AxGrid.FSM;
 using AxGrid.Model;
-using UnityEngine;
 
 [State("Rolling")]
 public class RollingLootBoxState : FSMState
 {
-    private LootBox lootBox;
+    private readonly LootBox lootBox;
 
     public RollingLootBoxState(LootBox lootBox)
     {

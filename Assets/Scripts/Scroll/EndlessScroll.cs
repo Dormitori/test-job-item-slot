@@ -1,18 +1,19 @@
-﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Image = UnityEngine.UI.Image;
 
 namespace Scroll
 {
     public class EndlessScroll : MonoBehaviour
     {
+        [Header("References")]
         [SerializeField] private List<Sprite> itemSprites;
         [SerializeField] private Image imagePrefab;
         [SerializeField] private RectTransform itemsRect;
-        [SerializeField] private int firstImagesScrollCount;
         [SerializeField] private AudioSource clickSound;
+
+        [Header("Settings")]
+        [SerializeField] private int firstImagesScrollCount;
 
         private readonly List<Image> pooledImages = new();
         private float oneImageScrollAmount;
@@ -30,8 +31,8 @@ namespace Scroll
 
             var verticalLayoutGroup = GetComponent<VerticalLayoutGroup>();
             var spacing = verticalLayoutGroup.spacing;
-            var imageSize = imagePrefab.GetComponent<RectTransform>().rect.size.y;
-            oneImageScrollAmount = imageSize + spacing;
+            var imageHeight = imagePrefab.GetComponent<RectTransform>().rect.size.y;
+            oneImageScrollAmount = imageHeight + spacing;
             nextImageScrollAmount = oneImageScrollAmount;
         }
 
@@ -43,24 +44,31 @@ namespace Scroll
 
         private void Update()
         {
-            var vector2 = itemsRect.anchoredPosition;
-            var scrollAmount = vector2.y;
-            if (scrollAmount > nextImageScrollAmount)
+            var position = itemsRect.anchoredPosition;
+
+            if (position.y > nextImageScrollAmount)
             {
-                scrolledImagesCount += 1;
+                scrolledImagesCount++;
                 nextImageScrollAmount += oneImageScrollAmount;
                 clickSound.PlayOneShot(clickSound.clip);
+
                 if (scrolledImagesCount >= firstImagesScrollCount)
                 {
-                    pooledImages[0].transform.SetAsLastSibling();
-                    pooledImages.Add(pooledImages[0]);
-                    pooledImages.RemoveAt(0);
-                    vector2.y -= oneImageScrollAmount;
+                    RecycleTopItem();
+                    position.y -= oneImageScrollAmount;
                     nextImageScrollAmount -= oneImageScrollAmount;
                 }
             }
 
-            itemsRect.anchoredPosition = vector2;
+            itemsRect.anchoredPosition = position;
+        }
+
+        private void RecycleTopItem()
+        {
+            var topImage = pooledImages[0];
+            topImage.transform.SetAsLastSibling();
+            pooledImages.Add(topImage);
+            pooledImages.RemoveAt(0);
         }
     }
 }
