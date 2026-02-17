@@ -6,6 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/ExampleFSM/ExampleFSM.unity
-    guid: 4893145005591a446aff42c95ee09d9a
+    path: Assets/Scenes/LootBox.unity
+    guid: 77965b43ed0ca744b99904f70cd707e5
   m_configObjects: {}
